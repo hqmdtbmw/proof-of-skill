@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proof of Skill: your public work is your credential</title>
+  <meta name="description" content="Build a skill passport from your public GitHub repos. Real work, checked against live data, no certificate to pay for.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>Proof of <mark>Skill</mark></h1>
+      <p class="tagline">A certificate says you paid for a course. Your public work says what you can actually do. Paste a GitHub username and get a skill passport built from the repos, stars and dates anyone can check.</p>
+    </header>
+
+    <form id="user-form">
+      <label for="username-input">GitHub username</label>
+      <input id="username-input" type="text" placeholder="e.g. hqmdtbmw" autocomplete="off" spellcheck="false" required>
+      <button id="build-button" type="submit">Build the passport</button>
+      <button id="demo-button" type="button">See a demo passport</button>
+    </form>
+
+    <p id="status" role="status" hidden></p>
+    <div id="results"></div>
+
+    <section id="endorsements" hidden>
+      <h2>Peer endorsements</h2>
+      <p class="muted">Endorsements are what people who worked with this person say. They are <strong>not verified</strong> and they are not proof. The proof is the repos above. Endorsements are stored in your browser only.</p>
+      <ul id="endorse-list"></ul>
+      <form id="endorse-form">
+        <label for="endorse-name">Your name</label>
+        <input id="endorse-name" type="text" maxlength="60" required>
+        <label for="endorse-skill">The skill you are endorsing</label>
+        <input id="endorse-skill" type="text" maxlength="60" placeholder="e.g. React" required>
+        <label for="endorse-note">A short note</label>
+        <textarea id="endorse-note" rows="2" maxlength="280" placeholder="What did they build, and how was it working with them?" required></textarea>
+        <button type="submit">Add endorsement</button>
+      </form>
+      <p id="endorse-status" role="status" hidden></p>
+    </section>
+
+    <section class="how">
+      <h2>How verification works</h2>
+      <ol>
+        <li><strong>You type a GitHub username.</strong> The page reads that person's public repos from GitHub's public API. No sign in, no token, nothing private.</li>
+        <li><strong>Skills come from the repos themselves.</strong> The languages used, the topics on each repo, and words in the descriptions. Every skill links to the repos that prove it, so you can click through and see the code.</li>
+        <li><strong>Levels come from real numbers.</strong> One repo with no stars is Learning. A couple of repos, or a few stars, is Building. Three or more repos, ten or more stars, and code pushed in the last year is Proven. The rule is written down in the code, so anyone can check the maths.</li>
+        <li><strong>You can verify it again any time.</strong> Hit "Verify against live GitHub data" and the passport is rebuilt from GitHub right now. It shows what changed since it was made: new repos, new stars, new skills. If nothing changed, it says so.</li>
+        <li><strong>Endorsements are separate.</strong> People can add a note saying they worked with you. Those notes are labelled unverified, because a nice word from a friend is not the same as code anyone can read.</li>
+      </ol>
+      <p class="note">What this cannot see: private repos, work done at a job, and anything not on GitHub. A passport with nothing in it does not mean the person has no skills, it means they have no public proof yet.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proof of Skill. Your public work is your credential. Built in the open. <a href="https://github.com/hqmdtbmw/proof-of-skill">Source on GitHub</a></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"description":"A public, verifiable skill passport built from your public GitHub repos. Your real work is your credential.","license":"MIT","name":"proof-of-skill","scripts":{"test":"node --test test/passport.test.js"},"type":"module","version":"1.0.0"}
